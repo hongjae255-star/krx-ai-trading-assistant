@@ -2,7 +2,7 @@ name: KRX 15-minute monitor
 on:
   schedule:
     # 09:12, 09:27, 09:42, 09:57 ... 14:57 KST
-    - cron: '12/15 9-14 * * 1-5'
+    - cron: '12,27,42,57 9-14 * * 1-5'
       timezone: 'Asia/Seoul'
     # 15:12, 15:27 KST
     - cron: '12,27 15 * * 1-5'

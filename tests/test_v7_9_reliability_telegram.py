@@ -101,3 +101,10 @@ def test_manual_refresh_does_not_force_daily_fred_refetch():
     # Both refresh branches should use the persisted 15-minute macro cache rather
     # than hammering all FRED series on every phone refresh.
     assert cloud.count("macro = bot.macro.snapshot(force=False)") >= 2
+
+
+def test_us_close_passes_trade_date_to_learner():
+    root = Path(__file__).resolve().parents[1]
+    us = (root / "stockbot/us_market.py").read_text(encoding="utf-8")
+    assert "self.learner.update(td)" in us
+    assert "self.learner.update()" not in us

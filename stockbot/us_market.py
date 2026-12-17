@@ -351,7 +351,7 @@ class USMarketAssistant:
         recmap={str(r["code"]):r for r in recs}
         for ev in evaluated:
             if ev["code"] in recmap:self.db.save_pick_evaluation(td,ev["code"],ev)
-        learning=self.learner.update(); feedback=self.predictor.evaluate_day(td); self.predictor.train(td)
+        learning=self.learner.update(td); feedback=self.predictor.evaluate_day(td); self.predictor.train(td)
         result={"trade_date":td,"evaluated":len(evaluated),"learning":learning,"prediction_feedback":feedback}; self.db.set_state("us_last_close",result)
         if recs:self.notifier.send(f"🇺🇸 {td} US close feedback\n추천 {len(recs)} | shadow {len(evaluated)} | ML feedback saved")
         return result
